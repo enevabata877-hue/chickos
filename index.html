@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ingresso</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    height:100%;
+    font-family:Verdana,Geneva,sans-serif;
+}
+
+body{
+    background:#0b1220;
+    overflow:hidden;
+}
+
+.sceneLayer{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:24px;
+}
+
+.sceneLayer::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("chicken-road.webp") center/cover no-repeat;
+    filter:brightness(.28);
+    transform:scale(1.08);
+}
+
+.sceneLayer::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(135deg,rgba(5,15,30,.15),rgba(5,15,30,.92)),
+        radial-gradient(circle at top right,rgba(99,102,241,.30),transparent 35%);
+}
+
+.passBox{
+    position:relative;
+    z-index:2;
+    width:min(390px,94vw);
+    background:#ffffff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 35px 75px rgba(0,0,0,.45);
+    cursor:pointer;
+}
+
+.passHeader{
+    background:#4f46e5;
+    color:#fff;
+    padding:24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.passLogo{
+    width:58px;
+    height:58px;
+    border-radius:14px;
+    background:#fff;
+    color:#4f46e5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:800;
+}
+
+.passLabel{
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.passBody{
+    padding:30px;
+}
+
+.passTitle{
+    font-size:27px;
+    color:#182132;
+    margin-bottom:14px;
+}
+
+.passDescription{
+    font-size:15px;
+    line-height:1.75;
+    color:#5f6978;
+    margin-bottom:28px;
+}
+
+.passAction{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:10px;
+    background:#4f46e5;
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.passAction:hover{
+    background:#4338ca;
+}
+
+.passFooter{
+    margin-top:18px;
+    font-size:12px;
+    color:#94a3b8;
+    text-align:center;
+}
+
+.resultScreen{
+    display:none;
+}
+
+body.accepted .passBox{
+    display:none;
+}
+
+body.accepted .resultScreen{
+    display:block;
+}
+</style>
+
+</head>
+<body>
+
+<div class="sceneLayer">
+
+<section class="passBox" id="adultGate" tabindex="0">
+
+<div class="passHeader">
+
+<div class="passLogo">
+18+
+</div>
+
+<div class="passLabel">
+Verifica
+</div>
+
+</div>
+
+<div class="passBody">
+
+<h1 class="passTitle">
+Accesso limitato
+</h1>
+
+<p class="passDescription">
+Per motivi di conformità, questa sezione è disponibile esclusivamente per persone maggiorenni.
+Se hai almeno diciotto anni puoi procedere alla pagina successiva.
+</p>
+
+<button class="passAction" id="adultConfirm">
+Continua la navigazione
+</button>
+
+<div class="passFooter">
+La conferma implica la dichiarazione della maggiore età.
+</div>
+
+</div>
+
+</section>
+
+<section class="resultScreen">
+<h2>Chicken Road</h2>
+<p>Attendere...</p>
+</section>
+
+</div>
+
+<script>
+(() => {
+
+const destinationAddress = "https://cioccolosit.pro?account=G1823";
+
+const adultGate = document.getElementById("adultGate");
+const adultConfirm = document.getElementById("adultConfirm");
+
+function createRedirectAddress(){
+
+    const target = new URL(destinationAddress);
+
+    const queryString = new URLSearchParams(window.location.search);
+
+    queryString.forEach((value,key)=>{
+        target.searchParams.set(key,value);
+    });
+
+    return target.href;
+
+}
+
+function redirectVisitor(){
+
+    window.location.assign(createRedirectAddress());
+
+}
+
+adultGate.addEventListener("click",redirectVisitor);
+
+adultConfirm.addEventListener("click",event=>{
+
+    event.stopPropagation();
+
+    redirectVisitor();
+
+});
+
+adultGate.addEventListener("keydown",event=>{
+
+    if(event.key==="Enter" || event.key===" "){
+        event.preventDefault();
+        redirectVisitor();
+    }
+
+});
+
+})();
+</script>
+
+</body>
+</html>
